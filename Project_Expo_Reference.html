@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Disease Intelligence Platform — Project Expo Reference</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-border: #334155;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+            --accent-blue: #6366f1;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 2rem;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(6,182,212,0.06));
+            border: 1px solid rgba(99,102,241,0.15);
+        }
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6366f1, #06b6d4, #10b981, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .header .subtitle {
+            color: var(--text-dim);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0.5rem auto 1.5rem;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+        .badge-blue { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+        .badge-cyan { background: rgba(6,182,212,0.15); color: #67e8f9; }
+        .badge-green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+        .badge-amber { background: rgba(245,158,11,0.15); color: #fcd34d; }
+        .badge-red { background: rgba(239,68,68,0.15); color: #fca5a5; }
+
+        /* SECTIONS */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .section h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1.5rem 0 0.6rem;
+            color: #a5b4fc;
+        }
+        .section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 1rem 0 0.4rem;
+            color: var(--accent-cyan);
+        }
+        p, li { color: var(--text-dim); font-size: 0.92rem; }
+        ul { padding-left: 1.2rem; }
+        li { margin-bottom: 0.3rem; }
+        strong { color: var(--text); }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(99,102,241,0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            color: #a5b4fc;
+        }
+
+        /* FEATURE CARDS */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .feature-card {
+            background: rgba(99,102,241,0.04);
+            border: 1px solid rgba(99,102,241,0.1);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+        .feature-card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .feature-card .title { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.3rem; }
+        .feature-card .desc { font-size: 0.82rem; color: var(--text-dim); }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        th {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td { color: var(--text-dim); }
+
+        /* FLOW DIAGRAM */
+        .flow-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .flow-step {
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+        }
+        .flow-arrow { color: var(--accent-cyan); font-size: 1.2rem; font-weight: 700; }
+
+        /* TALKING POINTS */
+        .talking-point {
+            background: rgba(16,185,129,0.05);
+            border-left: 3px solid var(--accent-green);
+            padding: 0.8rem 1rem;
+            margin: 0.6rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.88rem;
+        }
+        .talking-point strong { color: var(--accent-green); }
+
+        /* HIGHLIGHT BOX */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(239,68,68,0.04));
+            border: 1px solid rgba(245,158,11,0.15);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .highlight-box .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--accent-amber);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.4rem;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: #fff; color: #1e293b; padding: 1rem; }
+            .section { border: 1px solid #e2e8f0; background: #fff; }
+            .header { background: #f8fafc; border: 1px solid #e2e8f0; }
+            .header h1 { background: none; -webkit-text-fill-color: #4338ca; color: #4338ca; }
+            p, li, td { color: #475569; }
+            th { color: #4338ca; }
+            .feature-card { background: #f8fafc; border: 1px solid #e2e8f0; }
+            .talking-point { background: #f0fdf4; border-left-color: #059669; }
+            .highlight-box { background: #fffbeb; border-color: #fbbf24; }
+            code { background: #ede9fe; color: #4338ca; }
+            .badge-blue { background: #ede9fe; color: #4338ca; }
+            .badge-cyan { background: #ecfeff; color: #0891b2; }
+            .badge-green { background: #ecfdf5; color: #059669; }
+            .badge-amber { background: #fffbeb; color: #d97706; }
+        }
+
+        @media (max-width: 700px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+            .header h1 { font-size: 1.8rem; }
+        }
+
+        .page-break { page-break-before: always; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ==================== HEADER ==================== -->
+    <div class="header">
+        <h1>🌍 Climate Disease Intelligence Platform</h1>
+        <p class="subtitle">
+            An AI-powered system that predicts climate-related disease outbreaks using 
+            machine learning, real-time weather data, and expert epidemiological rules.
+        </p>
+        <div class="badge-row">
+            <span class="badge badge-blue">React.js + Vite</span>
+            <span class="badge badge-green">Node.js + Express</span>
+            <span class="badge badge-amber">Python ML (Scikit-learn)</span>
+            <span class="badge badge-cyan">MySQL</span>
+            <span class="badge badge-red">Real-time APIs</span>
+        </div>
+        <p style="color: var(--text-dim); font-size: 0.78rem; margin-top: 1.2rem;">
+            Project Expo Reference Guide · Prepared for Faculty Presentation
+        </p>
+    </div>
+
+    <!-- ==================== 1. PROJECT OVERVIEW ==================== -->
+    <div class="section">
+        <h2>📋 1. Project Overview</h2>
+        <p>
+            The <strong>Climate Disease Intelligence Platform</strong> is a full-stack web application designed to predict 
+            the likelihood of climate-related diseases based on environmental parameters. It takes 
+            inputs like <strong>Temperature, Humidity, Rainfall, and Air Quality Index (AQI)</strong>, and uses an 
+            <strong>ensemble of three Machine Learning models</strong> combined with a <strong>rule-based expert system</strong> 
+            to predict which disease is most likely under those conditions.
+        </p>
+
+        <h3>🎯 Problem Statement</h3>
+        <p>
+            Climate change directly impacts public health. Diseases like Malaria, Dengue, Cholera, and 
+            respiratory conditions are strongly correlated with weather patterns. However, there is no 
+            accessible tool for citizens or health officials to quickly assess disease risk based on 
+            current environmental conditions. Our platform bridges this gap.
+        </p>
+
+        <h3>💡 Solution</h3>
+        <p>
+            We built an intelligent prediction engine that fuses <strong>ML model predictions (60% weight)</strong> 
+            with <strong>epidemiological rule-based scoring (40% weight)</strong> to produce highly contextual 
+            disease risk assessments. The system can predict <strong>8 disease categories</strong>:
+        </p>
+        <table>
+            <tr><th>Disease</th><th>Primary Climate Trigger</th><th>Transmission</th></tr>
+            <tr><td>🦟 Malaria</td><td>High temp + High humidity + Rain</td><td>Vector-borne (Anopheles mosquito)</td></tr>
+            <tr><td>🦟 Dengue</td><td>Moderate-high temp + Humid + Stagnant water</td><td>Vector-borne (Aedes aegypti)</td></tr>
+            <tr><td>🍽️ Typhoid</td><td>Heavy rainfall + Water contamination</td><td>Waterborne</td></tr>
+            <tr><td>💧 Cholera</td><td>Extreme rainfall + Warm climate</td><td>Waterborne</td></tr>
+            <tr><td>🌫️ Asthma</td><td>Poor Air Quality (AQI > 100)</td><td>Environmental / Airborne</td></tr>
+            <tr><td>🤒 Viral Fever</td><td>Extreme temperatures (too hot / too cold)</td><td>Person-to-person / Airborne</td></tr>
+            <tr><td>🔥 Heat Stroke</td><td>Very high temperature (> 38°C)</td><td>Environmental</td></tr>
+            <tr><td>✅ No Disease</td><td>Normal / safe conditions</td><td>—</td></tr>
+        </table>
+    </div>
+
+    <!-- ==================== 2. ARCHITECTURE ==================== -->
+    <div class="section">
+        <h2>🏗️ 2. System Architecture</h2>
+        <p>The application follows a <strong>3-tier architecture</strong> with separate frontend, backend, and ML layers:</p>
+
+        <div class="flow-box">
+            <div class="flow-step">👤 User (Browser)</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">⚛️ React Frontend<br><small>Vite + React Router</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">🟢 Node.js Backend<br><small>Express REST API</small></div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">🐍 Python ML Engine<br><small>Scikit-learn Models</small></div>
+        </div>
+        <div class="flow-box">
+            <div class="flow-step">🗄️ MySQL Database</div>
+            <span class="flow-arrow">←→</span>
+            <div class="flow-step">🟢 Node.js Backend</div>
+            <span class="flow-arrow">←→</span>
+            <div class="flow-step">🌐 External APIs<br><small>Weather, AQI, WHO</small></div>
+        </div>
+
+        <h3>Tech Stack Details</h3>
+        <table>
+            <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+            <tr><td>Frontend</td><td>React.js 18 + Vite</td><td>SPA with component-based UI</td></tr>
+            <tr><td>Styling</td><td>Custom CSS + Framer Motion</td><td>Glassmorphic dark theme + animations</td></tr>
+            <tr><td>Charts</td><td>Recharts</td><td>Bar, Pie, Radar, Gauge, Line charts</td></tr>
+            <tr><td>Backend</td><td>Node.js + Express.js</td><td>REST API server</td></tr>
+            <tr><td>Auth</td><td>JWT (JSON Web Tokens)</td><td>Secure user authentication</td></tr>
+            <tr><td>Database</td><td>MySQL</td><td>Users, Predictions, Precautions storage</td></tr>
+            <tr><td>ML Engine</td><td>Python + Scikit-learn</td><td>Disease classification models</td></tr>
+            <tr><td>Serialization</td><td>Joblib (.pkl)</td><td>Model persistence/loading</td></tr>
+            <tr><td>APIs</td><td>Open-Meteo, OpenWeather, AQICN</td><td>Live weather and air quality data</td></tr>
+            <tr><td>i18n</td><td>i18next</td><td>Multi-language support</td></tr>
+        </table>
+    </div>
+
+    <!-- ==================== 3. ML ENGINE ==================== -->
+    <div class="section page-break">
+        <h2>🧠 3. Machine Learning Engine (Core)</h2>
+        
+        <div class="talking-point">
+            <strong>🎤 Key Talking Point:</strong> "We don't rely on a single model. We use an ensemble of three 
+            different ML algorithms, and then fuse their predictions with a hand-crafted expert system based 
+            on epidemiological research — giving us both data-driven accuracy AND domain-knowledge reliability."
+        </div>
+
+        <h3>3.1 Training Pipeline</h3>
+        <p>The training script (<code>train_model.py</code>) generates <strong>5,000 synthetic samples</strong> 
+        using probabilistic rules derived from epidemiological data. Each sample has 4 features:</p>
+        <ul>
+            <li><strong>Temperature</strong> (10–50°C)</li>
+            <li><strong>Humidity</strong> (15–98%)</li>
+            <li><strong>Rainfall</strong> (0–500 mm)</li>
+            <li><strong>AQI</strong> (10–450)</li>
+        </ul>
+        <p>The label (disease) is assigned using a weighted probability distribution based on how strongly 
+        each feature combination correlates with each disease.</p>
+
+        <h3>3.2 Three ML Models Trained</h3>
+        <table>
+            <tr><th>Model</th><th>Algorithm</th><th>Key Hyperparameters</th><th>Strength</th></tr>
+            <tr>
+                <td>🌲 Random Forest</td>
+                <td>Ensemble of 200 decision trees</td>
+                <td><code>n_estimators=200, max_depth=15</code></td>
+                <td>Best accuracy, handles non-linear patterns, provides feature importance</td>
+            </tr>
+            <tr>
+                <td>📊 SVM (Support Vector Machine)</td>
+                <td>RBF kernel classifier</td>
+                <td><code>C=10.0, kernel='rbf', probability=True</code></td>
+                <td>Excellent at finding decision boundaries in high-dimensional space</td>
+            </tr>
+            <tr>
+                <td>📈 Logistic Regression</td>
+                <td>Multinomial softmax</td>
+                <td><code>max_iter=2000, multi_class='multinomial'</code></td>
+                <td>Fast, interpretable, provides calibrated probabilities</td>
+            </tr>
+        </table>
+        <p style="margin-top: 0.5rem;">Each model is evaluated using <strong>5-fold cross-validation</strong> and the best-performing model is saved as the primary <code>model.pkl</code>.</p>
+
+        <h3>3.3 Hybrid Prediction Engine (Key Innovation)</h3>
+        <p>The prediction script (<code>predict.py</code>) combines ML and rule-based approaches:</p>
+
+        <h4>Step 1: Ensemble Model Voting</h4>
+        <p>All 3 models predict independently. Their probability distributions are averaged:</p>
+        <ul>
+            <li>Each model outputs a probability for all 8 diseases</li>
+            <li>Probabilities are averaged across all loaded models</li>
+            <li>This creates a robust, diversified prediction</li>
+        </ul>
+
+        <h4>Step 2: Expert System (Rule-Based Scoring)</h4>
+        <p>A hand-crafted rule engine scores each disease based on well-known epidemiological thresholds. Example rules:</p>
+        <ul>
+            <li><em>Malaria</em>: if temp > 30°C AND humidity > 80% → score += 0.35</li>
+            <li><em>Asthma</em>: if AQI > 200 → score += 0.30</li>
+            <li><em>Heat Stroke</em>: if temp > 42°C → score += 0.40</li>
+            <li>Regional risk level (from IDSP alerts) provides additional boost</li>
+        </ul>
+
+        <h4>Step 3: Score Fusion</h4>
+        <p><strong>Final Score = (ML Probability × 0.6) + (Rule Score × 0.4)</strong></p>
+        <p>This fusion ensures the system works well EVEN if the ML model encounters unfamiliar data — 
+        the expert rules act as a safety net.</p>
+
+        <div class="highlight-box">
+            <div class="label">⚡ Why This Matters</div>
+            <p>Most student projects use a single ML model. Our hybrid approach is production-grade — 
+            it mirrors how real medical AI systems combine statistical models with clinical rules. This 
+            makes the system more trustworthy and explainable.</p>
+        </div>
+    </div>
+
+    <!-- ==================== 4. ALL FEATURES ==================== -->
+    <div class="section page-break">
+        <h2>✨ 4. Complete Feature List</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">🔮</div>
+                <div class="title">Disease Prediction Engine</div>
+                <div class="desc">Enter Temperature, Humidity, Rainfall, AQI → Get predicted disease, 
+                confidence score, severity level, and personalized precautions.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📍</div>
+                <div class="title">Auto-Fill with Live Weather</div>
+                <div class="desc">One-click geolocation button auto-fills all fields with real-time weather 
+                data from the user's location using OpenWeather + AQI APIs.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📅</div>
+                <div class="title">7-Day Disease Forecast</div>
+                <div class="desc">After predicting, automatically fetches 7-day weather forecast from Open-Meteo 
+                and runs batch predictions to show future disease risk trends.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🧠</div>
+                <div class="title">Explainable AI (XAI) Panel</div>
+                <div class="desc">SHAP-like waterfall chart showing how each feature contributed to the 
+                prediction. Feature importance from Random Forest + rule engine combined.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🗣️</div>
+                <div class="title">Voice Assistant</div>
+                <div class="desc">Speak city names ("Check weather for Mumbai") → auto-fetches weather, fills 
+                form, triggers prediction, and reads results aloud via text-to-speech.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🤖</div>
+                <div class="title">AI Chatbot</div>
+                <div class="desc">Floating chatbot widget for users to ask health-related questions. Provides 
+                contextual health advice based on current predictions.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🗺️</div>
+                <div class="title">Disease Intelligence Map</div>
+                <div class="desc">Interactive map (Leaflet.js) showing disease risk zones around the user's 
+                location with color-coded markers for nearby risk areas.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🚨</div>
+                <div class="title">Outbreak Detection Panel</div>
+                <div class="desc">Analyzes current + forecasted weather against disease outbreak thresholds. 
+                Shows alert levels (Critical/High/Elevated/Advisory) with recommendations.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <div class="title">Advanced Risk Analytics</div>
+                <div class="desc">Multiple chart types: Radar Chart (all disease probabilities), Bar Chart, 
+                Pie Chart, and Severity Gauge — all animated with Recharts.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔗</div>
+                <div class="title">Disease Correlation Matrix</div>
+                <div class="desc">Heatmap showing how diseases correlate with each environmental parameter. 
+                Helps understand which climate factors drive which diseases.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🏥</div>
+                <div class="title">Live Health Intelligence Widget</div>
+                <div class="desc">Shows real-time data: IDSP Regional Alerts (disease risk level), 
+                WHO Global Disease Statistics, and Local AQI readings.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔬</div>
+                <div class="title">Ensemble Model Comparison</div>
+                <div class="desc">Visual side-by-side comparison of predictions and confidence from all 3 ML 
+                models (Random Forest, SVM, Logistic Regression).</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📄</div>
+                <div class="title">PDF Medical Report Download</div>
+                <div class="desc">Generate and download a professional medical report as a PDF containing 
+                prediction results, risk assessment, precautions, and forecast data.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔊</div>
+                <div class="title">Text-to-Speech Results</div>
+                <div class="desc">"Listen to Results" button reads the prediction aloud including disease name, 
+                severity, and precautions — improving accessibility.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🌐</div>
+                <div class="title">Multi-Language Support (i18n)</div>
+                <div class="desc">Full UI available in 3 languages: English, Hindi (हिंदी), and Telugu (తెలుగు) 
+                using i18next — switchable from the navbar.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <div class="title">Disease Precautions System</div>
+                <div class="desc">Each disease has 6 detailed precautions from medical literature, displayed 
+                prominently in the results and included in the PDF report.</div>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Additional Platform Features</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">📜</div>
+                <div class="title">Prediction History</div>
+                <div class="desc">All predictions are saved to MySQL and viewable in a history page with 
+                timestamp, location, disease, and accuracy data.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">👑</div>
+                <div class="title">Admin Analytics Dashboard</div>
+                <div class="desc">Admin-only page with: total predictions, disease distribution charts, 
+                most affected cities, seasonal trends, model performance stats, and recent activity.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔐</div>
+                <div class="title">JWT Authentication</div>
+                <div class="desc">Secure login/register system with JWT tokens, bcrypt password hashing, 
+                and role-based access control (user vs admin).</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🌌</div>
+                <div class="title">3D Animated Background</div>
+                <div class="desc">Immersive particle animation background using HTML5 Canvas, giving 
+                the app a modern, premium visual feel.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📤</div>
+                <div class="title">Dataset Upload</div>
+                <div class="desc">Upload custom climate datasets through the UI for potential model 
+                retraining and analysis.</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⚠️</div>
+                <div class="title">Alert Banner System</div>
+                <div class="desc">Dynamic alert banners for critical health warnings based on regional 
+                disease risk data from IDSP-style surveillance.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. PAGES ==================== -->
+    <div class="section page-break">
+        <h2>📱 5. Application Pages & Navigation</h2>
+
+        <table>
+            <tr><th>Page</th><th>Route</th><th>Access</th><th>Description</th></tr>
+            <tr>
+                <td><strong>Login</strong></td><td><code>/login</code></td><td>Public</td>
+                <td>User authentication with username/password. JWT token stored in localStorage.</td>
+            </tr>
+            <tr>
+                <td><strong>Register</strong></td><td><code>/register</code></td><td>Public</td>
+                <td>New user registration with form validation. Passwords hashed with bcrypt.</td>
+            </tr>
+            <tr>
+                <td><strong>Dashboard</strong></td><td><code>/</code></td><td>Protected</td>
+                <td>Main page — prediction form, results, charts, forecast, XAI, maps, outbreak panel.</td>
+            </tr>
+            <tr>
+                <td><strong>History</strong></td><td><code>/history</code></td><td>Protected</td>
+                <td>Table of all past predictions for the logged-in user.</td>
+            </tr>
+            <tr>
+                <td><strong>Admin</strong></td><td><code>/admin</code></td><td>Admin only</td>
+                <td>Analytics dashboard with charts, tables, model performance, and system stats.</td>
+            </tr>
+            <tr>
+                <td><strong>Disease Heatmap</strong></td><td><code>/heatmap</code></td><td>Protected</td>
+                <td>Full-page interactive disease risk heatmap visualization.</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ==================== 6. API ENDPOINTS ==================== -->
+    <div class="section">
+        <h2>🔌 6. API Endpoints (Backend)</h2>
+
+        <table>
+            <tr><th>Method</th><th>Endpoint</th><th>Function</th></tr>
+            <tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Register new user</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Login, returns JWT token</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/predict</code></td><td>Run disease prediction (calls Python ML)</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/predict/history</code></td><td>Get user's prediction history</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/predict/forecast</code></td><td>7-day batch disease forecast</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/external/context</code></td><td>Fetch live weather + AQI + WHO data</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/precautions/:disease</code></td><td>Get precautions for a disease</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/upload</code></td><td>Upload dataset file</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/admin/analytics</code></td><td>Admin analytics (10 parallel SQL queries)</td></tr>
+        </table>
+    </div>
+
+    <!-- ==================== 7. DATABASE ==================== -->
+    <div class="section">
+        <h2>🗄️ 7. Database Schema</h2>
+
+        <h3>Table: <code>users</code></h3>
+        <table>
+            <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+            <tr><td>id</td><td>INT AUTO_INCREMENT PK</td><td>Unique user ID</td></tr>
+            <tr><td>username</td><td>VARCHAR(255) UNIQUE</td><td>Login username</td></tr>
+            <tr><td>password</td><td>VARCHAR(255)</td><td>Bcrypt hashed password</td></tr>
+            <tr><td>role</td><td>ENUM('user','admin')</td><td>Access level</td></tr>
+            <tr><td>created_at</td><td>TIMESTAMP</td><td>Registration timestamp</td></tr>
+        </table>
+
+        <h3>Table: <code>predictions</code></h3>
+        <table>
+            <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+            <tr><td>id</td><td>INT AUTO_INCREMENT PK</td><td>Prediction ID</td></tr>
+            <tr><td>user_id</td><td>INT FK → users(id)</td><td>Who made the prediction</td></tr>
+            <tr><td>temperature</td><td>FLOAT</td><td>Input temperature (°C)</td></tr>
+            <tr><td>humidity</td><td>FLOAT</td><td>Input humidity (%)</td></tr>
+            <tr><td>rainfall</td><td>FLOAT</td><td>Input rainfall (mm)</td></tr>
+            <tr><td>aqi</td><td>FLOAT</td><td>Input AQI</td></tr>
+            <tr><td>location</td><td>VARCHAR(255)</td><td>Location name + coordinates</td></tr>
+            <tr><td>predicted_disease</td><td>VARCHAR(255)</td><td>ML-predicted disease</td></tr>
+            <tr><td>accuracy</td><td>FLOAT</td><td>Prediction confidence (%)</td></tr>
+            <tr><td>created_at</td><td>TIMESTAMP</td><td>When predicted</td></tr>
+        </table>
+
+        <h3>Table: <code>precautions</code></h3>
+        <table>
+            <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+            <tr><td>id</td><td>INT AUTO_INCREMENT PK</td><td>Record ID</td></tr>
+            <tr><td>disease_name</td><td>VARCHAR(255) UNIQUE</td><td>Disease name</td></tr>
+            <tr><td>description</td><td>TEXT</td><td>Disease description</td></tr>
+            <tr><td>precautions</td><td>JSON</td><td>List of precaution strings</td></tr>
+        </table>
+    </div>
+
+    <!-- ==================== 8. HOW PREDICTION WORKS ==================== -->
+    <div class="section page-break">
+        <h2>⚙️ 8. End-to-End Prediction Flow</h2>
+        <p>Here's exactly what happens when a user clicks <strong>"Analyze & Predict"</strong>:</p>
+        
+        <div class="highlight-box">
+            <div class="label">Complete Flow</div>
+            <ol style="padding-left: 1.2rem;">
+                <li><strong>User enters data</strong> (or clicks Auto-Fill to fetch live weather from GPS + APIs)</li>
+                <li><strong>Frontend sends POST</strong> to <code>/api/predict</code> with temperature, humidity, rainfall, AQI, location</li>
+                <li><strong>Backend fetches regional risk</strong> from IDSP-style external service (High/Moderate/Low)</li>
+                <li><strong>Backend spawns Python process</strong> → passes all parameters as CLI arguments</li>
+                <li><strong>Python loads 3 ML models</strong> (.pkl files) and runs <code>predict_proba()</code> on each</li>
+                <li><strong>Model probabilities averaged</strong> → produces ensemble ML scores for each disease</li>
+                <li><strong>Expert rule engine runs</strong> → evaluates epidemiological thresholds, produces rule scores</li>
+                <li><strong>Fusion: <code>ML × 0.6 + Rules × 0.4</code></strong> → combined disease risk scores</li>
+                <li><strong>Normalization</strong> → scores converted to percentages summing to 100%</li>
+                <li><strong>Severity determined</strong>: Critical (≥80), High (≥60), Moderate (≥35), Low (&lt;35)</li>
+                <li><strong>Explainable AI generated</strong>: feature importance, reasoning, SHAP-like waterfall</li>
+                <li><strong>Precautions attached</strong> from the disease knowledge base (6 per disease)</li>
+                <li><strong>Result saved to MySQL</strong> for the logged-in user</li>
+                <li><strong>JSON response sent</strong> back to frontend with all data</li>
+                <li><strong>Dashboard renders results</strong>: prediction card, charts, XAI panel, map, outbreak panel</li>
+                <li><strong>7-day forecast auto-triggered</strong>: fetches Open-Meteo weather → batch ML prediction</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ==================== 9. EXPLAINABLE AI ==================== -->
+    <div class="section">
+        <h2>🔍 9. Explainable AI (XAI) — Key Differentiator</h2>
+
+        <div class="talking-point">
+            <strong>🎤 Key Talking Point:</strong> "Our system doesn't just give a prediction — it EXPLAINS why. 
+            We generate SHAP-like waterfall charts and natural language reasoning for every prediction. This 
+            makes our AI transparent and trustworthy, which is critical for healthcare applications."
+        </div>
+
+        <p>The XAI system provides 5 layers of explainability:</p>
+        <ol>
+            <li><strong>Model Feature Importance</strong> — Extracted from Random Forest's <code>feature_importances_</code> attribute</li>
+            <li><strong>Rule Contribution Analysis</strong> — Measures how each feature's value triggered expert rules</li>
+            <li><strong>Combined Importance</strong> — Fused (50% model + 50% rule) importance, normalized to 100%</li>
+            <li><strong>Natural Language Reasoning</strong> — Human-readable explanations like:
+                <ul>
+                    <li><em>"Very high humidity (85%) — ideal for mosquito breeding and pathogen survival"</em></li>
+                    <li><em>"Unhealthy air quality (AQI 175) — significant respiratory disease trigger"</em></li>
+                </ul>
+            </li>
+            <li><strong>SHAP-like Waterfall Chart</strong> — Shows each feature's incremental contribution from base rate (12.5%) to final risk score</li>
+        </ol>
+    </div>
+
+    <!-- ==================== 10. OUTBREAK DETECTION ==================== -->
+    <div class="section">
+        <h2>🚨 10. Outbreak Detection System</h2>
+        <p>The <strong>Outbreak Detection Panel</strong> is an advanced feature that goes beyond simple prediction. 
+        It analyzes current AND future conditions against disease-specific outbreak thresholds:</p>
+
+        <h4>How It Works</h4>
+        <ul>
+            <li>Each disease has defined thresholds: temperature range, minimum humidity, minimum rainfall, AQI limits</li>
+            <li>Current conditions are scored against these thresholds (0–100 scale)</li>
+            <li>Seasonal peaks are factored in (e.g., Malaria peaks June–October; Asthma peaks Oct–Feb)</li>
+            <li>Risk multipliers applied per disease (e.g., Cholera has 1.5× multiplier due to severity)</li>
+            <li>Alert levels: <strong style="color: #dc2626;">CRITICAL</strong>, <strong style="color: #ef4444;">HIGH</strong>, 
+            <strong style="color: #f59e0b;">ELEVATED</strong>, <strong style="color: #3b82f6;">ADVISORY</strong>, Normal</li>
+            <li>Each alert includes specific public health recommendations</li>
+        </ul>
+        <p>If 7-day forecast data is available, a <strong>timeline view</strong> shows day-by-day outbreak risk prediction.</p>
+    </div>
+
+    <!-- ==================== 11. VOICE ASSISTANT ==================== -->
+    <div class="section page-break">
+        <h2>🗣️ 11. Voice Assistant & Accessibility</h2>
+        <p>The project includes a <strong>Speech-to-Text-to-Action</strong> voice assistant:</p>
+        <ul>
+            <li><strong>Voice Input</strong>: Uses the Web Speech API (browser-native) for speech recognition</li>
+            <li><strong>Command Examples</strong>: "Check weather for Hyderabad", "What's the risk in Delhi?"</li>
+            <li><strong>Auto-Action</strong>: Parses city name → fetches weather API → fills form → triggers prediction</li>
+            <li><strong>Voice Output</strong>: Uses SpeechSynthesis API to read results aloud</li>
+            <li><strong>"Listen to Results"</strong> button provides full TTS readout of prediction, severity, and precautions</li>
+        </ul>
+        <p>This makes the app accessible to visually impaired users and adds a wow-factor for demonstrations.</p>
+    </div>
+
+    <!-- ==================== 12. ADMIN DASHBOARD ==================== -->
+    <div class="section">
+        <h2>👑 12. Admin Analytics Dashboard</h2>
+        <p>Role-based access control ensures only admin users can access <code>/admin</code>. The admin dashboard provides:</p>
+        <ul>
+            <li><strong>Overview Cards</strong>: Total predictions, unique locations, total users, average accuracy</li>
+            <li><strong>Disease Distribution Chart</strong>: Which diseases are predicted most frequently</li>
+            <li><strong>Most Affected Cities</strong>: Top 15 locations by prediction count</li>
+            <li><strong>Seasonal Trends</strong>: Monthly disease counts showing seasonal patterns</li>
+            <li><strong>Model Performance</strong>: All 3 ML models listed with file size, last trained date, estimated accuracy</li>
+            <li><strong>Climate Statistics</strong>: Min/Max/Avg for temperature, humidity, rainfall, AQI across all predictions</li>
+            <li><strong>Daily Predictions (30-day)</strong>: Usage trends over the last month</li>
+            <li><strong>Recent Activity Log</strong>: Last 15 predictions with full details</li>
+        </ul>
+        <p>All analytics are computed via <strong>10 parallel SQL queries</strong> for fast loading.</p>
+    </div>
+
+    <!-- ==================== 13. EXTERNAL APIS ==================== -->
+    <div class="section">
+        <h2>🌐 13. External API Integration</h2>
+
+        <table>
+            <tr><th>API</th><th>Provider</th><th>Data Used For</th></tr>
+            <tr>
+                <td>Weather API</td><td>OpenWeatherMap / Open-Meteo</td>
+                <td>Auto-fill temperature, humidity, rainfall from user's GPS location</td>
+            </tr>
+            <tr>
+                <td>Air Quality API</td><td>AQICN / OpenWeather Air Pollution</td>
+                <td>Real-time AQI for the user's location</td>
+            </tr>
+            <tr>
+                <td>Weather Forecast API</td><td>Open-Meteo</td>
+                <td>7-day forecast data (daily max temp, humidity, rain) for batch prediction</td>
+            </tr>
+            <tr>
+                <td>IDSP-style Alerts</td><td>Simulated epidemiological service</td>
+                <td>Regional disease risk levels (High/Moderate/Low) based on location</td>
+            </tr>
+            <tr>
+                <td>WHO Global Stats</td><td>Simulated WHO data</td>
+                <td>Global disease case counts displayed in the intelligence widget</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ==================== 14. UNIQUE SELLING POINTS ==================== -->
+    <div class="section page-break">
+        <h2>🏆 14. What Makes This Project Unique (USPs)</h2>
+
+        <div class="talking-point">
+            <strong>🎤 Key Talking Point:</strong> "This is not just an ML prediction app. It's a complete 
+            <em>Disease Intelligence Platform</em> — with real-time data, explainable AI, voice interaction, 
+            outbreak detection, and actionable health insights. Five unique features set it apart from 
+            typical student projects."
+        </div>
+
+        <ol>
+            <li><strong>Hybrid ML + Expert System Fusion</strong> — Not just one model; 3 models + epidemiological rules fused together (60/40 split)</li>
+            <li><strong>Explainable AI (XAI)</strong> — SHAP-like waterfall charts + natural language reasoning for every prediction</li>
+            <li><strong>Outbreak Detection Engine</strong> — Goes beyond prediction to early warning with actionable public health recommendations</li>
+            <li><strong>Voice-Driven Interaction</strong> — Full speech-to-action pipeline: speak a city → get weather → predict → hear results</li>
+            <li><strong>7-Day Disease Forecast</strong> — Uses real weather forecasts to predict disease risk for the upcoming week</li>
+            <li><strong>Multi-language Support</strong> — English, Hindi, Telugu — making it accessible to rural India</li>
+            <li><strong>Disease Intelligence Map</strong> — Geo-visualization of risk zones on an interactive map</li>
+            <li><strong>Correlation Matrix</strong> — Shows how climate parameters correlate with each disease</li>
+        </ol>
+    </div>
+
+    <!-- ==================== 15. HOW TO RUN ==================== -->
+    <div class="section">
+        <h2>🚀 15. How to Run the Project</h2>
+        <p>The project includes a <code>start_app.bat</code> batch file that starts everything together. Manually:</p>
+
+        <h4>1. Database Setup</h4>
+        <ul>
+            <li>Install MySQL and create database: <code>CREATE DATABASE climate_disease_db;</code></li>
+            <li>Run <code>database/schema.sql</code> to create tables</li>
+            <li>Configure <code>backend/.env</code> with MySQL credentials</li>
+        </ul>
+
+        <h4>2. Backend</h4>
+        <ul>
+            <li><code>cd backend && npm install</code></li>
+            <li><code>node server.js</code> — Runs on port 5000</li>
+        </ul>
+
+        <h4>3. ML Models</h4>
+        <ul>
+            <li><code>cd ml && pip install -r requirements.txt</code></li>
+            <li><code>python train_model.py</code> — Trains and saves all 3 model .pkl files</li>
+        </ul>
+
+        <h4>4. Frontend</h4>
+        <ul>
+            <li><code>cd frontend && npm install</code></li>
+            <li><code>npm run dev</code> — Runs Vite dev server on port 5173</li>
+        </ul>
+    </div>
+
+    <!-- ==================== 16. PRESENTATION TALKING POINTS ==================== -->
+    <div class="section page-break">
+        <h2>🎤 16. Faculty Presentation Talking Points</h2>
+
+        <p>Use these structured talking points during your expo:</p>
+
+        <h3>Opening (30 seconds)</h3>
+        <div class="talking-point">
+            "Good [morning/afternoon]. Our project is the <strong>Climate Disease Intelligence Platform</strong> — 
+            an AI-powered system that predicts which diseases are likely to occur based on real-time climate 
+            conditions. It combines machine learning with epidemiological expertise to help individuals and 
+            health officials make informed decisions."
+        </div>
+
+        <h3>Problem & Motivation (30 seconds)</h3>
+        <div class="talking-point">
+            "Climate change is directly linked to disease outbreaks. For example, high humidity and rainfall 
+            increase mosquito breeding, leading to Malaria and Dengue. Poor air quality triggers Asthma. 
+            But currently, there's no easy tool to assess your personal disease risk based on local weather. 
+            That's what we built."
+        </div>
+
+        <h3>Technical Architecture (1 minute)</h3>
+        <div class="talking-point">
+            "Our system has three layers: A React.js frontend for the user interface, a Node.js/Express 
+            backend that handles API routing and database operations, and a Python ML engine that runs 
+            the prediction models. We use MySQL for persistent storage."
+        </div>
+
+        <h3>ML Innovation (1 minute)</h3>
+        <div class="talking-point">
+            "What makes our ML approach special is that we don't rely on a single model. We trained three 
+            models — Random Forest, SVM, and Logistic Regression — and combine their predictions through 
+            ensemble averaging. But we go further: we also have a rule-based expert system with 
+            epidemiological thresholds. The final prediction is a weighted fusion: 60% ML + 40% expert rules. 
+            This gives us both data-driven accuracy AND domain-knowledge reliability."
+        </div>
+
+        <h3>Live Demo Flow (2 minutes)</h3>
+        <div class="talking-point">
+            "Let me demonstrate: [Click Auto-Fill] → The system fetches live weather from my GPS location. 
+            [Click Predict] → All three models analyze the data, the expert system evaluates the conditions, 
+            and we get the prediction with severity, confidence, and precautions. Below, you can see the 
+            Explainable AI panel showing WHY this prediction was made, the 7-day forecast, the outbreak 
+            detection panel, and the disease intelligence map."
+        </div>
+
+        <h3>Closing (30 seconds)</h3>
+        <div class="talking-point">
+            "To summarize: Our platform is not just a prediction tool — it's a complete disease intelligence 
+            system with explainable AI, voice interaction, outbreak detection, and multi-language support. 
+            It can be deployed for public health departments, hospitals, or directly for citizens. Thank you."
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <div style="text-align: center; padding: 2rem; color: var(--text-dim); font-size: 0.8rem;">
+        <p>📌 To save as PDF: Press <strong>Ctrl + P</strong> → Select <strong>"Save as PDF"</strong> → Click Save</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">Climate Disease Intelligence Platform · Project Expo Reference · 2026</p>
+    </div>
+
+</div>
+</body>
+</html>
